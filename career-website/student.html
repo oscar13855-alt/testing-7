@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>學生表現 - 生涯規劃</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-color: rgba(0, 0, 0, 0.9);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+    .modal img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 12px;
+    }
+    .close {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      color: white;
+      font-size: 40px;
+      cursor: pointer;
+    }
+
+    .left-image  { width: 380px; height: 640px; object-fit: cover; }
+    .right-image { width: 380px; height: 380px; object-fit: cover; }
+  </style>
+</head>
+<body class="bg-gray-50">
+
+  <nav class="bg-white shadow-md py-4">
+    <div class="max-w-6xl mx-auto px-6 flex justify-between items-center">
+      <h1 class="text-2xl font-bold text-indigo-700">生涯規劃教室</h1>
+      <div class="space-x-6">
+        <a href="index.html" class="hover:text-indigo-600">首頁</a>
+        <a href="student.html" class="text-indigo-600 font-bold">學生表現</a>
+        <a href="parent.html" class="hover:text-indigo-600">家長分享</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="max-w-6xl mx-auto px-6 py-12">
+    <h2 class="text-4xl font-bold text-center mb-20">學生表現成果</h2>
+
+    <div class="grid md:grid-cols-2 gap-16 max-w-5xl mx-auto mt-20">
+
+      <!-- 左邊 -->
+      <div class="text-center">
+        <img src="assets/images/test 1.jpg" 
+             class="left-image rounded-2xl shadow-md cursor-pointer mx-auto"
+             onclick="showImage(this)">
+      </div>
+
+      <!-- 右邊 -->
+      <div class="text-center">
+        <img src="assets/images/test 2.jpeg" 
+             class="right-image rounded-2xl shadow-md cursor-pointer mx-auto"
+             onclick="showImage(this)">
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 燈箱 -->
+  <div id="imageModal" class="modal">
+    <span class="close" onclick="closeModal()">×</span>
+    <img id="modalImage" src="" alt="">
+  </div>
+
+  <script>
+    function showImage(img) {
+      document.getElementById('modalImage').src = img.src;
+      document.getElementById('imageModal').style.display = 'flex';
+    }
+    function closeModal() {
+      document.getElementById('imageModal').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
